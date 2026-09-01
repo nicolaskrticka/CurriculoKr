@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicolas Krticka Bastos Bayao — Currículo</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    /* Floating icon animations */
+    @keyframes float1 { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-8px) rotate(5deg)} }
+    @keyframes float2 { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(8px) rotate(-10deg)} }
+    @keyframes float3 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    @keyframes float4 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)} }
+    @keyframes spin6  { from{transform:scale(1) rotate(0deg)} 50%{transform:scale(1.2) rotate(180deg)} to{transform:scale(1) rotate(360deg)} }
+    @keyframes float6 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    @keyframes float7 { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(4px) rotate(10deg)} }
+
+    .fi1{animation:float1 4s ease-in-out infinite}
+    .fi2{animation:float2 5s ease-in-out infinite}
+    .fi3{animation:float3 3.5s ease-in-out infinite}
+    .fi4{animation:float4 4.5s ease-in-out infinite}
+    .fi5{animation:spin6  6s linear infinite}
+    .fi6{animation:float6 3s ease-in-out infinite}
+    .fi7{animation:float7 4.2s ease-in-out infinite}
+
+    /* Progress bar animation */
+    @keyframes grow { from{width:0} to{width:var(--target)} }
+    .bar { animation: grow 1s ease-out forwards; }
+
+    /* Tab fade */
+    @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    .tab-panel { animation: fadeIn .3s ease-out; }
+
+    /* Toast */
+    #toast-container { position:fixed; top:20px; left:50%; transform:translateX(-50%); z-index:9999; display:flex; flex-direction:column; gap:8px; pointer-events:none; }
+    .toast { pointer-events:all; background:#1e293b; color:#f1f5f9; padding:12px 20px; border-radius:12px; font-size:14px; font-family:Inter,sans-serif; display:flex; align-items:center; gap:10px; box-shadow:0 8px 30px rgba(0,0,0,.25); animation:toastIn .3s ease-out; min-width:260px; max-width:380px; }
+    .toast.success { border-left:4px solid #22c55e; }
+    .toast.info    { border-left:4px solid #3b82f6; }
+    @keyframes toastIn { from{opacity:0;transform:translateY(-12px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes toastOut { to{opacity:0;transform:translateY(-12px)} }
+    .toast.hide { animation: toastOut .3s ease-in forwards; }
+
+    /* Scrollbar hide */
+    .hide-scrollbar::-webkit-scrollbar { display:none; }
+    .hide-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+
+    /* Card hover */
+    .exp-card:hover { background:#fff; box-shadow:0 8px 30px rgba(148,163,184,.25); }
+    .skill-badge:hover { transform: scale(1.04); }
+
+    /* Avatar rotate */
+    .avatar-wrap { transform:rotate(3deg); transition:transform .3s; }
+    .avatar-wrap:hover { transform:rotate(0deg); }
+
+    /* Button press */
+    .btn-press:active { transform:scale(.95); }
+  </style>
+</head>
+
+<body class="min-h-screen bg-slate-50 font-sans" style="font-family:Inter,sans-serif">
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- BG blobs -->
+  <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+    <div class="absolute rounded-full bg-blue-400/20 blur-3xl" style="top:-10%;left:-10%;width:40%;height:40%"></div>
+    <div class="absolute rounded-full bg-fuchsia-400/10 blur-3xl" style="bottom:-10%;right:-10%;width:40%;height:40%"></div>
+    <div class="absolute rounded-full bg-cyan-400/10 blur-3xl" style="top:40%;right:-5%;width:30%;height:30%"></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 py-12 relative z-10">
+    <div class="flex flex-col lg:flex-row gap-8">
+
+      <!-- ═══ LEFT CARD ═══ -->
+      <div class="w-full lg:w-1/3">
+        <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 overflow-hidden lg:sticky lg:top-8 border border-slate-100">
+
+          <!-- Header gradient -->
+          <div class="h-40 relative overflow-hidden" style="background:linear-gradient(135deg,#2563eb,#4f46e5,#c026d3)">
+            <!-- floating icons -->
+            <span class="fi1 absolute text-white/90" style="top:16px;left:24px">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <span class="fi2 absolute text-yellow-300/90" style="top:24px;right:32px">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <span class="fi3 absolute text-white/60" style="top:64px;left:25%">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </span>
+            <span class="fi4 absolute text-cyan-300/80" style="top:40px;right:25%">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+            </span>
+            <span class="fi5 absolute text-pink-300/80" style="top:16px;right:33%">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <span class="fi6 absolute text-emerald-300/80" style="top:80px;left:40px">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span class="fi7 absolute text-white/50" style="top:80px;right:48px">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+            </span>
+          </div>
+
+          <div class="px-8 pb-8 relative">
+            <!-- Avatar -->
+            <div class="avatar-wrap absolute -top-20 w-32 h-32 rounded-2xl bg-white p-2 shadow-lg">
+              <div class="w-full h-full rounded-xl flex items-center justify-center text-4xl font-bold text-white" style="background:linear-gradient(135deg,#3b82f6,#4338ca)">NK</div>
+            </div>
+
+            <div class="pt-20">
+              <h1 class="text-2xl font-bold text-slate-800 mb-1">Nicolas Krticka</h1>
+              <p class="text-blue-600 font-medium flex items-center gap-2 mb-6 text-sm">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Foco em Cibersegurança e Redes
+              </p>
+
+              <!-- Contact info -->
+              <div class="space-y-3 mb-8">
+                <div class="flex items-center gap-3 text-slate-600 text-sm">
+                  <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 shrink-0">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </div>
+                  <span>Brasília, DF</span>
+                </div>
+                <div class="flex items-center gap-3 text-slate-600 text-sm">
+                  <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 shrink-0">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </div>
+                  <span>20 anos</span>
+                </div>
+                <div class="flex items-center gap-3 text-slate-600 text-sm">
+                  <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 shrink-0">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </div>
+                  <a href="mailto:nicolas.krticka@sempreceub.com" class="hover:text-blue-600 transition-colors truncate">nicolas.krticka@sempreceub.com</a>
+                </div>
+                <div class="flex items-center gap-3 text-slate-600 text-sm">
+                  <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 shrink-0">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                  </div>
+                  <a href="https://www.linkedin.com/in/nicolas-krticka-bastos-bayao-7a5057359" target="_blank" rel="noopener" class="hover:text-blue-600 transition-colors">LinkedIn</a>
+                </div>
+              </div>
+
+              <!-- Buttons -->
+              <div class="flex flex-col gap-3">
+                <button onclick="downloadPDF()" class="btn-press w-full text-white py-3 px-4 rounded-xl font-medium transition-all flex items-center justify-center gap-2 shadow-lg" style="background:#2563eb">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Baixar Currículo PDF
+                </button>
+                <div class="flex gap-3">
+                  <button onclick="copyEmail()" class="btn-press flex-1 bg-slate-50 hover:bg-slate-100 text-slate-700 py-3 px-4 rounded-xl font-medium transition-all flex items-center justify-center gap-2 border border-slate-200">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Email
+                  </button>
+                  <a href="https://github.com/nicolaskrticka" target="_blank" rel="noopener" class="btn-press flex-1 bg-slate-900 hover:bg-slate-800 text-white py-3 px-4 rounded-xl font-medium transition-all flex items-center justify-center gap-2 shadow-lg">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    GitHub
+                  </a>
+                </div>
+                <a href="https://www.linkedin.com/in/nicolas-krticka-bastos-bayao-7a5057359" target="_blank" rel="noopener" class="btn-press w-full text-white py-3 px-4 rounded-xl font-medium transition-all flex items-center justify-center gap-2 shadow-lg" style="background:#0A66C2">
+                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ RIGHT CONTENT ═══ -->
+      <div class="w-full lg:w-2/3">
+        <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 p-2 sm:p-4 border border-slate-100">
+
+          <!-- Tabs -->
+          <div class="flex overflow-x-auto hide-scrollbar gap-2 p-2 bg-slate-50 rounded-2xl mb-6 border border-slate-100">
+            <button onclick="setTab('sobre')"    id="tab-sobre"       class="tab-btn flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-sm transition-all whitespace-nowrap">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Sobre Mim
+            </button>
+            <button onclick="setTab('experiencia')" id="tab-experiencia" class="tab-btn flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-sm transition-all whitespace-nowrap">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              Experiência &amp; Educação
+            </button>
+            <button onclick="setTab('habilidades')" id="tab-habilidades" class="tab-btn flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-sm transition-all whitespace-nowrap">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Habilidades
+            </button>
+          </div>
+
+          <!-- Content area -->
+          <div class="p-4 sm:p-6 min-h-96">
+
+            <!-- ── SOBRE MIM ── -->
+            <div id="panel-sobre" class="tab-panel space-y-8">
+              <div>
+                <h3 class="text-2xl font-bold text-slate-800 mb-4">Uma breve introdução</h3>
+                <p class="text-slate-600 leading-relaxed text-lg">
+                  Sou estudante de <strong class="text-slate-800">Ciência da Computação</strong> no CEUB, apaixonado por tecnologia e resolução de problemas complexos. Atualmente foco meus estudos em <strong class="text-slate-800">Cibersegurança e Redes de Computadores</strong>, buscando desenvolver infraestruturas seguras e resilientes.
+                </p>
+                <p class="text-slate-600 leading-relaxed text-lg mt-4">
+                  Possuo experiência prática em hardware, manutenção de computadores e redes básicas. Iniciei minha jornada acadêmica no Direito, onde desenvolvi forte pensamento analítico e argumentativo — base valiosa para áreas como Direito Digital e LGPD.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                <div class="p-6 rounded-2xl border border-blue-100/50" style="background:linear-gradient(135deg,#eff6ff,#eef2ff)">
+                  <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-4">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  </div>
+                  <h4 class="font-bold text-slate-800 mb-2">Segurança</h4>
+                  <p class="text-slate-600 text-sm">Foco em proteção de dados, análise de vulnerabilidades e implementação de práticas seguras.</p>
+                </div>
+                <div class="p-6 rounded-2xl border border-indigo-100/50" style="background:linear-gradient(135deg,#eef2ff,#f5f3ff)">
+                  <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mb-4">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+                  </div>
+                  <h4 class="font-bold text-slate-800 mb-2">Redes</h4>
+                  <p class="text-slate-600 text-sm">Interesse em topologias, protocolos de comunicação e infraestrutura de TI.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── EXPERIÊNCIA & EDUCAÇÃO ── -->
+            <div id="panel-experiencia" class="tab-panel space-y-10 hidden">
+
+              <section>
+                <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                  <svg width="24" height="24" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  Trajetória Acadêmica
+                </h3>
+                <div class="space-y-6 relative" style="padding-left:3rem">
+                  <div class="absolute left-5 top-0 bottom-0 w-0.5" style="background:linear-gradient(to bottom,#2563eb,#e2e8f0)"></div>
+
+                  <div class="relative">
+                    <div class="absolute -left-8 mt-1 w-10 h-10 rounded-full bg-blue-100 border-4 border-white flex items-center justify-center shadow-sm">
+                      <svg width="16" height="16" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow ml-4">
+                      <span class="text-sm font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-3 inline-block">2026 — Presente</span>
+                      <h4 class="font-bold text-slate-800 text-lg">Ciência da Computação</h4>
+                      <p class="text-slate-500 text-sm mb-2">Centro Universitário de Brasília (CEUB) • 2º Semestre</p>
+                      <p class="text-slate-600 text-sm">Algoritmos, estruturas de dados, arquitetura de computadores e fundamentos de desenvolvimento de software e segurança.</p>
+                    </div>
+                  </div>
+
+                  <div class="relative">
+                    <div class="absolute -left-8 mt-1 w-10 h-10 rounded-full bg-slate-100 border-4 border-white flex items-center justify-center shadow-sm">
+                      <svg width="16" height="16" fill="none" stroke="#94a3b8" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow ml-4">
+                      <span class="text-sm font-medium text-slate-500 bg-slate-50 px-3 py-1 rounded-full mb-3 inline-block">3 Semestres Concluídos</span>
+                      <h4 class="font-bold text-slate-800 text-lg">Direito</h4>
+                      <p class="text-slate-500 text-sm mb-2">Centro Universitário de Brasília (CEUB)</p>
+                      <p class="text-slate-600 text-sm">Legislação, compliance, argumentação lógica e análise de contratos — base para Direito Digital e LGPD.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                  <svg width="24" height="24" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                  Experiência Prática
+                </h3>
+                <div class="grid gap-4">
+                  <div class="exp-card p-5 rounded-2xl border border-slate-100 bg-slate-50/50 transition-all">
+                    <div class="flex items-start gap-4">
+                      <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center shrink-0">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                      </div>
+                      <div>
+                        <h4 class="font-bold text-slate-800">Manutenção e Montagem de Hardware</h4>
+                        <p class="text-slate-600 mt-2 text-sm leading-relaxed">Formatação de sistemas operacionais, montagem de computadores e workstations, diagnóstico de falhas, otimização de performance e manutenção preventiva.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="exp-card p-5 rounded-2xl border border-slate-100 bg-slate-50/50 transition-all">
+                    <div class="flex items-start gap-4">
+                      <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+                      </div>
+                      <div>
+                        <h4 class="font-bold text-slate-800">Infraestrutura e Redes Básicas</h4>
+                        <p class="text-slate-600 mt-2 text-sm leading-relaxed">Configuração de roteadores e switches, diagnóstico de problemas de conectividade e organização estrutural de cabeamento.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- ── HABILIDADES ── -->
+            <div id="panel-habilidades" class="tab-panel space-y-10 hidden">
+
+              <section>
+                <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                  <svg width="24" height="24" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  Competências Técnicas
+                </h3>
+                <div class="space-y-5" id="skill-bars"></div>
+              </section>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <section>
+                  <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <svg width="20" height="20" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Soft Skills
+                  </h3>
+                  <div class="flex flex-col gap-3">
+                    <div class="flex items-center gap-3 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+                      <svg width="16" height="16" fill="none" stroke="#22c55e" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                      <span class="text-slate-700 text-sm font-medium">Comunicação Assertiva</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+                      <svg width="16" height="16" fill="none" stroke="#22c55e" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                      <span class="text-slate-700 text-sm font-medium">Trabalho em Equipe</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+                      <svg width="16" height="16" fill="none" stroke="#22c55e" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                      <span class="text-slate-700 text-sm font-medium">Organização e Planejamento</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+                      <svg width="16" height="16" fill="none" stroke="#22c55e" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                      <span class="text-slate-700 text-sm font-medium">Atitude Proativa</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+                      <svg width="16" height="16" fill="none" stroke="#22c55e" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                      <span class="text-slate-700 text-sm font-medium">Resolução de Problemas</span>
+                    </div>
+                  </div>
+                </section>
+
+                <section>
+                  <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <svg width="20" height="20" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    Idiomas
+                  </h3>
+                  <div class="grid gap-3">
+                    <div class="bg-white border border-slate-100 p-4 rounded-xl flex items-center justify-between shadow-sm">
+                      <div><h4 class="font-bold text-slate-800">Português</h4><p class="text-xs text-slate-500">Nativo</p></div>
+                      <span class="px-3 py-1 bg-green-50 text-green-600 text-xs font-bold rounded-full">Fluente</span>
+                    </div>
+                    <div class="bg-white border border-slate-100 p-4 rounded-xl flex items-center justify-between shadow-sm">
+                      <div><h4 class="font-bold text-slate-800">Inglês</h4><p class="text-xs text-slate-500">Técnico &amp; Leitura</p></div>
+                      <span class="px-3 py-1 bg-blue-50 text-blue-600 text-xs font-bold rounded-full">Intermediário</span>
+                    </div>
+                    <div class="bg-white border border-slate-100 p-4 rounded-xl flex items-center justify-between shadow-sm">
+                      <div><h4 class="font-bold text-slate-800">Espanhol</h4><p class="text-xs text-slate-500">Comunicação Básica</p></div>
+                      <span class="px-3 py-1 bg-yellow-50 text-yellow-600 text-xs font-bold rounded-full">Intermediário</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-12 text-center text-slate-500 text-sm">
+      <p>© <span id="year"></span> Nicolas Krticka Bastos Bayao. Desenvolvido com HTML, CSS e JavaScript.</p>
+    </footer>
+  </div>
+
+<script>
+  // ── Year ──────────────────────────────────────────────────────
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ── Toast ─────────────────────────────────────────────────────
+  function showToast(msg, type = 'success') {
+    const c = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.innerHTML = `<span>${type === 'success' ? '✓' : 'ℹ'}</span><span>${msg}</span>`;
+    c.appendChild(t);
+    setTimeout(() => { t.classList.add('hide'); setTimeout(() => t.remove(), 300); }, 3500);
+  }
+
+  // ── Tabs ──────────────────────────────────────────────────────
+  const panels = ['sobre', 'experiencia', 'habilidades'];
+  function setTab(id) {
+    panels.forEach(p => {
+      const panel = document.getElementById('panel-' + p);
+      const btn   = document.getElementById('tab-' + p);
+      if (p === id) {
+        panel.classList.remove('hidden');
+        panel.style.animation = 'none';
+        panel.offsetHeight; // reflow
+        panel.style.animation = '';
+        btn.classList.add('bg-white', 'text-blue-600', 'shadow-sm', 'shadow-slate-200');
+        btn.classList.remove('text-slate-500');
+        btn.querySelectorAll('svg').forEach(s => s.style.stroke = '#2563eb');
+      } else {
+        panel.classList.add('hidden');
+        btn.classList.remove('bg-white', 'text-blue-600', 'shadow-sm', 'shadow-slate-200');
+        btn.classList.add('text-slate-500');
+        btn.querySelectorAll('svg').forEach(s => s.style.stroke = '#94a3b8');
+      }
+    });
+    if (id === 'habilidades') renderBars();
+  }
+  setTab('sobre');
+
+  // ── Skill bars ────────────────────────────────────────────────
+  const skills = [
+    { label: 'Hardware & Redes',                          level: 'Avançado',             pct: 85, color: '#1e40af' },
+    { label: 'Python',                                     level: 'Intermediário',         pct: 65, color: '#6366f1' },
+    { label: 'C',                                          level: 'Intermediário',         pct: 60, color: '#2563eb' },
+    { label: 'Desenvolvimento Web (HTML, CSS, JS, Bootstrap)', level: 'Básico / Intermediário', pct: 50, color: '#06b6d4' },
+    { label: 'Linux',                                      level: 'Básico / Intermediário', pct: 50, color: '#f97316' },
+    { label: 'Git / GitHub',                               level: 'Básico / Intermediário', pct: 50, color: '#475569' },
+    { label: 'SQL',                                        level: 'Básico',               pct: 35, color: '#10b981' },
+    { label: 'Banco de Dados (DBdesign / BrModelo)',        level: 'Básico',               pct: 35, color: '#8b5cf6' },
+  ];
+
+  let barsRendered = false;
+  function renderBars() {
+    if (barsRendered) return;
+    barsRendered = true;
+    const container = document.getElementById('skill-bars');
+    skills.forEach(({ label, level, pct, color }) => {
+      container.innerHTML += `
+        <div>
+          <div class="flex justify-between mb-1">
+            <span class="font-medium text-slate-700 text-sm">${label}</span>
+            <span class="text-slate-500 text-sm shrink-0 ml-2">${level}</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full overflow-hidden" style="height:10px">
+            <div class="bar rounded-full" style="height:10px;background:${color};--target:${pct}%;width:0"></div>
+          </div>
+        </div>`;
+    });
+  }
+
+  // ── Copy email ────────────────────────────────────────────────
+  function copyEmail() {
+    navigator.clipboard.writeText('nicolas.krticka@sempreceub.com')
+      .then(() => showToast('Email copiado: nicolas.krticka@sempreceub.com'))
+      .catch(() => showToast('Não foi possível copiar. Email: nicolas.krticka@sempreceub.com', 'info'));
+  }
+
+  // ── Download PDF ──────────────────────────────────────────────
+  function downloadPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const W = 210, margin = 18, col = margin;
+    let y = 0;
+
+    // Header band
+    doc.setFillColor(30, 58, 138);
+    doc.rect(0, 0, W, 38, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(20);
+    doc.text('Nicolas Krticka Bastos Bayao', col, 16);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.text('Estudante de Ciência da Computação  •  Foco em Cibersegurança e Redes', col, 24);
+    doc.setFontSize(8.5);
+    doc.setTextColor(190, 210, 255);
+    doc.text('Brasília, DF   |   nicolas.krticka@sempreceub.com   |   github.com/nicolaskrticka   |   linkedin.com/in/nicolas-krticka-bastos-bayao-7a5057359', col, 33);
+    y = 46;
+
+    function section(title) {
+      doc.setFillColor(239, 246, 255);
+      doc.rect(col - 2, y - 4, W - margin * 2 + 4, 8, 'F');
+      doc.setDrawColor(147, 197, 253);
+      doc.line(col - 2, y + 4, W - margin + 2, y + 4);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.setTextColor(30, 58, 138);
+      doc.text(title.toUpperCase(), col, y + 1);
+      y += 10;
+    }
+    function body(text, indent = 0) {
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(51, 65, 85);
+      const lines = doc.splitTextToSize(text, W - margin * 2 - indent);
+      doc.text(lines, col + indent, y);
+      y += lines.length * 5 + 1;
+    }
+    function label(text) {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.setTextColor(30, 41, 59);
+      doc.text(text, col, y);
+      y += 5;
+    }
+    function sub(text) {
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(8.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text(text, col, y);
+      y += 4.5;
+    }
+    function gap(n = 4) { y += n; }
+
+    section('Sobre Mim');
+    body('Estudante de Ciência da Computação no CEUB, apaixonado por tecnologia e resolução de problemas complexos. Atualmente foco meus estudos em Cibersegurança e Redes de Computadores, buscando desenvolver infraestruturas seguras e resilientes. Possuo experiência prática em hardware, manutenção de computadores e redes básicas.');
+    gap();
+
+    section('Formação Acadêmica');
+    label('Ciência da Computação');
+    sub('Centro Universitário de Brasília (CEUB)  •  2026 – Presente  •  2º Semestre');
+    body('Algoritmos, estruturas de dados, arquitetura de computadores, desenvolvimento de software e segurança.');
+    gap(2);
+    label('Direito');
+    sub('Centro Universitário de Brasília (CEUB)  •  3 Semestres Concluídos');
+    body('Legislação, compliance, argumentação lógica e análise de contratos. Base para Direito Digital e LGPD.');
+    gap();
+
+    section('Experiência Prática');
+    label('Manutenção e Montagem de Hardware');
+    body('Formatação de sistemas operacionais, montagem de computadores, diagnóstico de falhas e manutenção preventiva.');
+    gap(2);
+    label('Infraestrutura e Redes Básicas');
+    body('Configuração de roteadores e switches, diagnóstico de conectividade e organização estrutural de redes.');
+    gap();
+
+    section('Competências Técnicas');
+    const sk = [
+      ['Hardware & Redes','Avançado'],
+      ['Python','Intermediário'],
+      ['C','Intermediário'],
+      ['Desenvolvimento Web (HTML, CSS, JavaScript, Bootstrap)','Básico / Intermediário'],
+      ['Linux','Básico / Intermediário'],
+      ['Git / GitHub','Básico / Intermediário'],
+      ['SQL','Básico'],
+      ['Banco de Dados (DBDesign / BrModelo)','Básico'],
+    ];
+    sk.forEach(([name, lv]) => {
+      doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(30,41,59);
+      doc.text('• ' + name, col + 2, y);
+      doc.setFont('helvetica','normal'); doc.setTextColor(100,116,139);
+      doc.text('— ' + lv, col + 2 + doc.getTextWidth('• ' + name) + 2, y);
+      y += 5;
+    });
+    gap();
+
+    section('Soft Skills');
+    body('Comunicação Assertiva  •  Trabalho em Equipe  •  Organização e Planejamento  •  Atitude Proativa  •  Resolução de Problemas');
+    gap();
+
+    section('Idiomas');
+    body('Português — Nativo/Fluente   |   Inglês — Intermediário (técnico e leitura)   |   Espanhol — Intermediário');
+
+    doc.setFont('helvetica','italic'); doc.setFontSize(8); doc.setTextColor(148,163,184);
+    doc.text('Gerado em ' + new Date().toLocaleDateString('pt-BR'), col, 287);
+    doc.text('nicolas.krticka@sempreceub.com', W - margin, 287, { align: 'right' });
+
+    doc.save('Curriculo_Nicolas_Krticka.pdf');
+    showToast('PDF baixado com sucesso!');
+  }
+</script>
+</body>
+</html>
